@@ -1,0 +1,6 @@
+# Ignore local packages and Unreal build output.
+/dist/
+/engine/FSD/Binaries/
+/engine/FSD/Content/
+/engine/FSD/Intermediate/
+/engine/FSD/Saved/
