@@ -2,7 +2,7 @@
 #Requires -Version 7.4
 [CmdletBinding()]
 param(
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '1.0.0',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '1.0.1',
     [string]$EngineRoot = (Join-Path $env:ProgramFiles 'Epic Games/UE_4.27'),
     [string]$BuildRoot = 'D:/DRGModBuild/LeechUnderlight',
     [string]$EvidenceRoot = $BuildRoot

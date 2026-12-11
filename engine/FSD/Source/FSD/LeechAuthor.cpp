@@ -87,13 +87,14 @@ UClass* MakeLight()
     auto* Spot = Construction->CreateNode(USpotLightComponent::StaticClass(), TEXT("GroundLight"));
     auto* Light = CastChecked<USpotLightComponent>(Spot->ComponentTemplate);
     Light->SetMobility(EComponentMobility::Movable);
-    // Keep the reflected spot red on warm cave materials and below strong filmic clipping.
-    Light->SetLightColor(FLinearColor(1.0f, 0.0f, 0.025f));
+    // Lift the secondary channels so the spot reads as a pale rose on cave rock.
+    Light->SetLightColor(FLinearColor(1.0f, 0.23f, 0.26f));
     Light->SetIntensityUnits(ELightUnits::Lumens);
-    Light->SetIntensity(340.0f);
-    Light->SetInnerConeAngle(20.0f);
-    Light->SetOuterConeAngle(46.0f);
-    Light->SetAttenuationRadius(245.0f);
+    // Spread the light over a 4.9 m footprint with a small core and a broad falloff.
+    Light->SetIntensity(395.0f);
+    Light->SetInnerConeAngle(7.0f);
+    Light->SetOuterConeAngle(63.0f);
+    Light->SetAttenuationRadius(355.0f);
     Light->SetCastShadows(false);
     Light->SetSpecularScale(0.0f);
     Light->VolumetricScatteringIntensity = 0.0f;
